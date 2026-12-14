@@ -1,8 +1,14 @@
 
 name: First Workflow
 
-on: push
-
+on: 
+    push:
+    pull_request:  #for branches: [main, dev, qa]
+        # branches:
+        #     - main
+        #     - dev
+        #     - qa
+            
 jobs:
   first-jobs:
     runs-on: ubuntu-latest
