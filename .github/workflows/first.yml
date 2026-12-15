@@ -10,7 +10,7 @@ on:
         #     - qa
             
 jobs:
-  first-jobs:
+  Lint-jobs:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,12 +29,24 @@ jobs:
       - name: run ESLint
         run: npm run lint
 
-      - name: run tests
-        run: npm run test
-        
-      - name: Make React build
-        run: npm run build
+  test-jobs:
+    runs-on: ubuntu-latest
 
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: run test cases
+        run: npm run test
 
   build-jobs:
     runs-on: ubuntu-latest
@@ -60,18 +72,5 @@ jobs:
         with:
           name: react-build-files
           path: dist/
-          retention-days: 5
+          retention-days: 7
 
-
-  deploy-jobs:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v5
-
-      - name: "Install vercel CLI"
-        run: npm install -g vercel
-
-      - name: "Deploy to Vercel"
-        run: vercel --prod --yes --token ${{secrets.VERSEL_TOKEN}} --confirm
