@@ -49,6 +49,7 @@ jobs:
         run: npm run test
 
   build-jobs:
+    needs: [Lint-jobs, test-jobs]
     runs-on: ubuntu-latest
 
     steps:
