@@ -75,3 +75,16 @@ jobs:
           path: dist/
           retention-days: 7
 
+  deploy-jobs:
+    needs: [Lint-jobs, test-jobs, build-jobs]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+
+      - name: "install vercel cli"
+        run: npm install -g vercel
+
+      - name: "deploy to vercel"
+        run: vercel --prod --yes --token="${{secrets.VERSEL_TOKEN}}" --confirm
